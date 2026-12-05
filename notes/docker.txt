@@ -1,0 +1,20 @@
+The RUN command allows you to execute specific shell commands during the container image build time.
+
+$ docker build -t flask-app .
+
+This creates a flask-app Docker image
+-t flask-app: Tags the image with the name flask-app
+
+$ docker images
+
+To run the application, you use the -d option of docker run, which daemonizes the container,
+and you also use the -P option of docker run to let Docker choose a port on the Docker host that will be mapped to the exposed port specified in the Dockerfile
+
+
+$ docker run -d -p 5000:5000 flask-app
+-d: Runs the container in detached mode.
+-p 5000:5000: Maps the container’s port 5000 to your machine’s port 5000
+
+$ docker ps
+
+Visit http://localhost:5000
